@@ -1,18 +1,22 @@
-# Ambientes virtuais Python
+# Node / Capacitor
+node_modules/
+npm-debug.log*
+
+# Android / Gradle build outputs
+android/.gradle/
+android/build/
+android/app/build/
+android/local.properties
+*.apk
+*.aab
+
+# Local Python / env files if present in workspace
 .venv/
-venv/
-env/
-
-# Cache Python
 __pycache__/
-*.py[cod]
-*$py.class
-
-# Variáveis de ambiente e chave de pareamento da TV
 .env
 tv_key.txt
 
-# Arquivos de editor / sistema
+# Editor / OS
 .DS_Store
 .vscode/
 .idea/

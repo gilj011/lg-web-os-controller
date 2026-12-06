@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">LG Remote</string>
+    <string name="title_activity_main">LG Remote</string>
+    <string name="package_name">com.gilj011.lgweboscontroller</string>
+    <string name="custom_url_scheme">com.gilj011.lgweboscontroller</string>
+</resources>

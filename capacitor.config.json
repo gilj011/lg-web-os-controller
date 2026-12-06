@@ -1,0 +1,8 @@
+{
+  "appId": "com.gilj011.lgweboscontroller",
+  "appName": "LG Remote",
+  "webDir": "www",
+  "android": {
+    "backgroundColor": "#0b0d12"
+  }
+}
