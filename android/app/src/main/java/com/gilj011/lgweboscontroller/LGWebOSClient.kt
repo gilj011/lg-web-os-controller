@@ -428,8 +428,8 @@ class LGWebOSClient(context: Context) {
                 }
             }
         }
-        if (!sentAny && lastErr != null) {
-            throw lastErr
+        if (!sentAny) {
+            lastErr?.let { throw it }
         }
     }
 
