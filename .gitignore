@@ -1,0 +1,18 @@
+# Ambientes virtuais Python
+.venv/
+venv/
+env/
+
+# Cache Python
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Variáveis de ambiente e chave de pareamento da TV
+.env
+tv_key.txt
+
+# Arquivos de editor / sistema
+.DS_Store
+.vscode/
+.idea/

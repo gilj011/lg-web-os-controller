@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#0b0d12">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <title>Controle LG webOS</title>
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="icon" href="/static/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/static/icon-192.png">
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <main class="remote-shell">
+    <header class="remote-header">
+      <div class="brand">
+        <span id="tv-dot" class="brand-dot" aria-hidden="true"></span>
+        <div>
+          <h1>LG webOS</h1>
+          <p id="tv-meta" class="tv-meta">Verificando TV...</p>
+        </div>
+      </div>
+      <div id="status-badge" class="status-badge" role="status" aria-live="polite">Pronto</div>
+    </header>
+
+    <!-- Power & Tela Off -->
+    <section class="power-row" aria-label="Energia e Tela">
+      <button type="button" class="btn btn-power" data-cmd="power" title="Ligar (WoL) ou Desligar TV">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v9m6.36-5.36a9 9 0 1 1-12.72 0"/></svg>
+        <span>Power</span>
+      </button>
+      <button type="button" id="btn-screen" class="btn btn-screen" data-cmd="screen_off" title="Apagar ou religar tela mantendo o áudio">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="12" rx="2"/><path d="M8 21h8M12 17v4M4 4l16 16"/></svg>
+        <span id="screen-label">Tela Off</span>
+      </button>
+    </section>
+
+    <!-- D-Pad Direcional -->
+    <section class="dpad-section" aria-label="Navegação direcional">
+      <div class="dpad">
+        <button type="button" class="btn dpad-btn dpad-up" data-cmd="up" aria-label="Cima">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m18 15-6-6-6 6"/></svg>
+        </button>
+        <button type="button" class="btn dpad-btn dpad-left" data-cmd="left" aria-label="Esquerda">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
+        </button>
+        <button type="button" class="btn dpad-ok" data-cmd="enter" aria-label="OK">OK</button>
+        <button type="button" class="btn dpad-btn dpad-right" data-cmd="right" aria-label="Direita">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+        </button>
+        <button type="button" class="btn dpad-btn dpad-down" data-cmd="down" aria-label="Baixo">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+        </button>
+      </div>
+    </section>
+
+    <!-- Sistema: Voltar, Home, Menu -->
+    <section class="tri-row" aria-label="Navegação do sistema">
+      <button type="button" class="btn" data-cmd="back" title="Voltar (Esc)">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg>
+        <span>Voltar</span>
+      </button>
+      <button type="button" class="btn" data-cmd="home" title="Tela inicial">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20h14V9.5"/></svg>
+        <span>Home</span>
+      </button>
+      <button type="button" class="btn" data-cmd="menu" title="Configurações / Menu">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.79 1.02 1.44 1.09H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z"/></svg>
+        <span>Menu</span>
+      </button>
+    </section>
+
+    <!-- Info & Sair + Botões Coloridos -->
+    <section class="two-row compact" aria-label="Informações e Sair">
+      <button type="button" class="btn" data-cmd="info" title="Informações na tela">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 16v-4M12 8h.01"/></svg>
+        <span>Info</span>
+      </button>
+      <button type="button" class="btn" data-cmd="exit" title="Fechar menus / Sair">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+        <span>Exit</span>
+      </button>
+    </section>
+
+    <section class="color-row" aria-label="Botões coloridos de função">
+      <button type="button" class="btn btn-color color-red" data-cmd="red" aria-label="Botão Vermelho" title="Vermelho">
+        <span class="color-dot" aria-hidden="true"></span>
+      </button>
+      <button type="button" class="btn btn-color color-green" data-cmd="green" aria-label="Botão Verde" title="Verde">
+        <span class="color-dot" aria-hidden="true"></span>
+      </button>
+      <button type="button" class="btn btn-color color-yellow" data-cmd="yellow" aria-label="Botão Amarelo" title="Amarelo">
+        <span class="color-dot" aria-hidden="true"></span>
+      </button>
+      <button type="button" class="btn btn-color color-blue" data-cmd="blue" aria-label="Botão Azul" title="Azul">
+        <span class="color-dot" aria-hidden="true"></span>
+      </button>
+    </section>
+
+    <!-- Volume & Mudo -->
+    <section class="block" aria-label="Controle de volume">
+      <div class="tri-row">
+        <button type="button" class="btn" data-cmd="vol_down" title="Diminuir volume (-)">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4V5Z"/><path d="M16 12h5"/></svg>
+          <span>Vol -</span>
+        </button>
+        <button type="button" id="btn-mute" class="btn" data-cmd="mute" title="Mudo (M)">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4V5Z"/><path d="m22 9-6 6M16 9l6 6"/></svg>
+          <span>Mudo</span>
+        </button>
+        <button type="button" class="btn" data-cmd="vol_up" title="Aumentar volume (+)">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4V5Z"/><path d="M18.5 9.5v5M16 12h5"/></svg>
+          <span>Vol +</span>
+        </button>
+      </div>
+      <div class="volume-bar">
+        <input id="vol-slider" type="range" min="0" max="100" value="0" aria-label="Nível de volume" disabled>
+        <span id="vol-value" class="vol-value">--</span>
+      </div>
+    </section>
+
+    <!-- Controles de Mídia -->
+    <section class="block" aria-label="Controles de mídia">
+      <h2 class="section-label">Mídia</h2>
+      <div class="media-row">
+        <button type="button" class="btn btn-icon" data-cmd="rewind" aria-label="Retroceder" title="Retroceder">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m11 19-9-7 9-7v14ZM22 19l-9-7 9-7v14Z"/></svg>
+        </button>
+        <button type="button" class="btn btn-icon" data-cmd="play" aria-label="Play" title="Play (Espaço)">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+        </button>
+        <button type="button" class="btn btn-icon" data-cmd="pause" aria-label="Pause" title="Pause (Espaço)">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>
+        </button>
+        <button type="button" class="btn btn-icon" data-cmd="stop" aria-label="Stop" title="Stop">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="1.5"/></svg>
+        </button>
+        <button type="button" class="btn btn-icon" data-cmd="forward" aria-label="Avançar" title="Avançar">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m13 19 9-7-9-7v14ZM2 19l9-7-9-7v14Z"/></svg>
+        </button>
+      </div>
+    </section>
+
+    <!-- Trackpad Magic Remote (Retrátil) -->
+    <section class="drawer" data-drawer="trackpad" aria-label="Trackpad Magic Remote">
+      <button type="button" class="drawer-toggle" aria-expanded="false" aria-controls="drawer-trackpad">
+        <span>Trackpad (Magic Remote)</span>
+        <svg class="chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+      </button>
+      <div id="drawer-trackpad" class="drawer-body" hidden>
+        <div id="trackpad" class="trackpad" role="application" aria-label="Área do cursor Magic Remote">
+          <span class="trackpad-hint">Arraste para mover · Toque para clicar</span>
+          <span id="trackpad-dot" class="trackpad-dot" aria-hidden="true"></span>
+        </div>
+        <div class="trackpad-controls">
+          <button type="button" id="pad-click" class="btn btn-chip">Clique</button>
+          <button type="button" id="pad-scroll-up" class="btn btn-chip" aria-label="Rolar para cima">Rolar ↑</button>
+          <button type="button" id="pad-scroll-down" class="btn btn-chip" aria-label="Rolar para baixo">Rolar ↓</button>
+          <label class="sens-label" title="Sensibilidade do cursor">
+            <select id="pad-sens" class="sens-select" aria-label="Sensibilidade do trackpad">
+              <option value="1">1.0x</option>
+              <option value="1.6" selected>1.6x</option>
+              <option value="2.4">2.4x</option>
+            </select>
+          </label>
+        </div>
+      </div>
+    </section>
+
+    <!-- Canais e Teclado Numérico (Retrátil) -->
+    <section class="drawer" data-drawer="numpad" aria-label="Canais e teclado numérico">
+      <button type="button" class="drawer-toggle" aria-expanded="false" aria-controls="drawer-numpad">
+        <span>Canais &amp; Números (0–9)</span>
+        <svg class="chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+      </button>
+      <div id="drawer-numpad" class="drawer-body" hidden>
+        <div class="tri-row compact">
+          <button type="button" class="btn" data-cmd="ch_down">CH -</button>
+          <button type="button" class="btn" data-cmd="guide">Guia</button>
+          <button type="button" class="btn" data-cmd="ch_up">CH +</button>
+        </div>
+        <div class="numpad-grid">
+          <button type="button" class="btn btn-num" data-cmd="1">1</button>
+          <button type="button" class="btn btn-num" data-cmd="2">2</button>
+          <button type="button" class="btn btn-num" data-cmd="3">3</button>
+          <button type="button" class="btn btn-num" data-cmd="4">4</button>
+          <button type="button" class="btn btn-num" data-cmd="5">5</button>
+          <button type="button" class="btn btn-num" data-cmd="6">6</button>
+          <button type="button" class="btn btn-num" data-cmd="7">7</button>
+          <button type="button" class="btn btn-num" data-cmd="8">8</button>
+          <button type="button" class="btn btn-num" data-cmd="9">9</button>
+          <button type="button" class="btn btn-chip" data-cmd="cc" title="Legendas">CC</button>
+          <button type="button" class="btn btn-num" data-cmd="0">0</button>
+          <button type="button" class="btn btn-chip" data-cmd="sap" title="Faixa de áudio">SAP</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Entradas HDMI -->
+    <section class="block" aria-label="Entradas HDMI">
+      <h2 class="section-label">Entradas</h2>
+      <div class="tri-row compact">
+        <button type="button" class="btn btn-chip" data-cmd="hdmi_1">HDMI 1</button>
+        <button type="button" class="btn btn-chip" data-cmd="hdmi_2">HDMI 2</button>
+        <button type="button" class="btn btn-chip" data-cmd="hdmi_3">HDMI 3</button>
+      </div>
+    </section>
+
+    <!-- Apps -->
+    <section class="block" aria-label="Aplicativos">
+      <h2 class="section-label">Apps</h2>
+      <div class="apps-grid">
+        <button type="button" class="btn btn-app app-yt" data-cmd="youtube">YouTube</button>
+        <button type="button" class="btn btn-app app-nf" data-cmd="netflix">Netflix</button>
+        <button type="button" class="btn btn-app app-pv" data-cmd="prime_video">Prime Video</button>
+        <button type="button" class="btn btn-app app-st" data-cmd="stremio">Stremio</button>
+      </div>
+    </section>
+
+    <!-- Envio de Texto / Teclado ao Vivo -->
+    <section class="block" aria-label="Digitação na TV">
+      <div class="input-header">
+        <h2 class="section-label">Digitação</h2>
+        <div class="mode-switch" role="tablist" aria-label="Modo de digitação">
+          <button type="button" class="mode-btn is-selected" data-input-mode="text" role="tab" aria-selected="true">Texto</button>
+          <button type="button" class="mode-btn" data-input-mode="live" role="tab" aria-selected="false">Teclado ao vivo</button>
+        </div>
+      </div>
+
+      <form id="text-form" class="text-form">
+        <input
+          id="txt"
+          type="text"
+          autocomplete="off"
+          placeholder="Enviar texto para a TV e confirmar..."
+          aria-label="Texto para enviar à TV"
+        >
+        <button type="submit" class="btn btn-send">Enviar</button>
+      </form>
+
+      <div id="live-panel" class="live-panel" hidden>
+        <div class="text-form">
+          <input
+            id="live-txt"
+            type="text"
+            autocomplete="off"
+            autocorrect="off"
+            autocapitalize="off"
+            spellcheck="false"
+            placeholder="Digite ao vivo (tecla a tecla na TV)..."
+            aria-label="Teclado ao vivo para a TV"
+          >
+          <button type="button" id="live-backspace" class="btn btn-key" title="Apagar na TV (Backspace)" aria-label="Apagar caractere">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 4H8l-7 8 7 8h13a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2Z"/><line x1="18" y1="9" x2="12" y2="15"/><line x1="12" y1="9" x2="18" y2="15"/></svg>
+          </button>
+          <button type="button" id="live-enter" class="btn btn-send" title="Confirmar na TV (Enter)" aria-label="Enter">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="9 10 4 15 9 20"/><path d="M20 4v7a4 4 0 0 1-4 4H4"/></svg>
+          </button>
+        </div>
+        <p class="live-hint">Cada tecla digitada é enviada na hora para a TV sem dar Enter automático.</p>
+      </div>
+    </section>
+
+    <footer class="shortcuts-hint">
+      <span>Atalhos: Setas · 0–9 · Enter (OK) · Esc (Voltar) · +/- (Vol) · M (Mudo) · Espaço (Play/Pause)</span>
+    </footer>
+  </main>
+
+  <div id="toast" class="toast" role="alert" aria-live="assertive"></div>
+  <script src="/static/app.js"></script>
+</body>
+</html>
